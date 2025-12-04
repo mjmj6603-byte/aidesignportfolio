@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intriguing Experience Creator - Interactive Aesthetics</title>
+    <style>
+        /* V. 시각적/기술적 요구사항: 디자인 시스템 적용 */
+        :root {
+            --base-color: #1a1a1a;
+            --main-color: #ff0066; /* 핵심 컬러: #ff0066 */
+            --text-color: #faf9f6;
+            --glow-filter: drop-shadow(0 0 5px var(--main-color)) drop-shadow(0 0 10px rgba(255, 0, 102, 0.7));
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--base-color); /* 배경색 #1a1a1a */
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* V. 시각적/기술적 요구사항: 그랜지/하프톤 오버레이 스타일 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            /* 미세한 질감(Grain/Roughness) 시뮬레이션 */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 2 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.8;
+            z-index: 1000;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 50;
+        }
+
+        h1 {
+            color: var(--main-color);
+            filter: var(--glow-filter);
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .slogan {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        /* IV. 인터랙션 및 기능: 배경음악 제어 */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .mute-btn {
+            background: none;
+            border: 2px solid var(--main-color);
+            color: var(--main-color);
+            padding: 10px;
+            cursor: pointer;
+            filter: var(--glow-filter);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .mute-btn:hover {
+            background-color: var(--main-color);
+            color: var(--base-color);
+        }
+
+        /* Hero Section */
+        #hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .buddha-dj-container {
+            width: 300px;
+            height: 300px;
+            background-color: #333; /* 부처 이미지 시뮬레이션 */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            cursor: pointer;
+            border: 5px solid var(--main-color);
+            box-shadow: 0 0 20px var(--main-color);
+            position: relative;
+            transition: transform 0.3s ease-out;
+            will-change: transform;
+        }
+
+        .buddha-dj-container:hover {
+            transform: scale(1.05);
+        }
+
+        .buddha-dj-container::after {
+            content: 'DJ Buddha (Mouse Over Me!)';
+            color: var(--text-color);
+            font-size: 1.1em;
+            position: absolute;
+            bottom: -30px;
+        }
+
+        /* IV. 인터랙션 및 기능: DJ 부처님 애니메이션 시뮬레이션 */
+        .buddha-dj-container.active {
+            animation: beat-grow 0.3s infinite alternate;
+        }
+
+        @keyframes beat-grow {
+            from { transform: scale(1.05); opacity: 1; }
+            to { transform: scale(1.06); opacity: 0.95; }
+        }
+
+        .buddha-part {
+            /* 머리/손 움직이는 애니메이션 시뮬레이션 */
+            transition: transform 0.1s ease-in-out;
+            display: block;
+        }
+
+        .buddha-dj-container.active .buddha-part {
+            animation: dj-move 0.15s infinite alternate;
+        }
+
+        @keyframes dj-move {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px) rotate(1deg); }
+        }
+        
+        /* IV. 인터랙션 및 기능: 연꽃 잎 시뮬레이션 */
+        .lotus-leaf {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+            animation: fall-float linear infinite;
+        }
+
+        /* 마우스 오버 시 강한 광채 발산 시뮬레이션 */
+        .lotus-leaf.shimmer {
+            opacity: 1;
+            box-shadow: 0 0 15px var(--main-color), 0 0 30px var(--main-color);
+            transition: box-shadow 0.1s, opacity 0.1s;
+        }
+
+        @keyframes fall-float {
+            0% { transform: translate(0, 0); opacity: 0.2; }
+            50% { transform: translate(20px, 300px); opacity: 0.3; }
+            100% { transform: translate(-10px, 600px); opacity: 0.2; }
+        }
+
+        /* CD 목차 Section */
+        #cd-menu-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cd-disk {
+            width: 300px;
+            height: 300px;
+            background-color: #222;
+            border-radius: 50%;
+            border: 15px solid #000;
+            margin: 40px auto;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            /* CD 이미지 시뮬레이션 */
+            background-image: conic-gradient(from 0deg, #555 0% 10%, var(--main-color) 10% 20%, #333 20% 50%, #555 50% 60%, var(--main-color) 60% 70%, #333 70% 100%);
+            cursor: grab;
+            touch-action: none; /* 모바일 터치 스와이프 최적화 */
+        }
+
+        .cd-disk::before {
+            content: 'PORTFOLIO INDEX';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-color);
+            font-size: 0.8em;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            background-color: #111;
+            border-radius: 50%;
+            border: 2px solid var(--text-color);
+        }
+
+        /* IV. 인터랙션 및 기능: CD 회전 애니메이션 */
+        .rotating {
+            transition: transform 0.1s linear; /* JS로 회전량을 제어하므로 빠르게 반응하는 transition */
+        }
+
+        /* Gallery/Grid Section */
+        #portfolio-grid {
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* V. 시각적: 3~4열 반응형 그리드 */
+            gap: 20px;
+        }
+
+        .project-card {
+            background-color: #282828;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--base-color);
+            transition: all 0.3s;
+        }
+
+        /* V. 시각적/기술적 요구사항: 은은한 발광 효과(Glow Effect) */
+        .project-card:not(:hover) {
+             box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            height: 200px;
+            background-color: #444; /* 썸네일 시뮬레이션 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            transition: transform 0.3s ease; /* 호버 시 부드러운 확대 */
+            position: relative;
+        }
+
+        .card-info {
+            padding: 15px;
+            min-height: 80px;
+        }
+
+        .project-card:hover .card-thumbnail {
+            transform: scale(1.05); /* 마우스 호버 시 부드럽게 확대(Scale-up) */
+        }
+
+        /* V. 시각적/기술적 요구사항: 미세한 글리치 효과 시뮬레이션 */
+        .project-card:hover::after {
+            content: '/// ARH GLITCH ///';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--main-color);
+            background-color: rgba(255, 0, 102, 0.1);
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: glitch-flash 0.1s forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes glitch-flash {
+            0% { opacity: 0.5; clip: rect(40px, 300px, 60px, 0); }
+            50% { opacity: 0.8; clip: rect(10px, 300px, 80px, 0); }
+            100% { opacity: 0; }
+        }
+
+        /* 모바일 대응 (IV. 필수 기능) */
+        @media (max-width: 768px) {
+            #portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buddha-dj-container, .cd-disk {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audio-controls">
+        <button id="muteButton" class="mute-btn" aria-label="배경음악 음소거">
+            Mute BGM
+        </button>
+    </div>
+
+    <header>
+        <h1>흥미로운 터치, 아름다운 반응</h1>
+        <p class="slogan">Interactive Aesthetics Designed for Fun.</p>
+    </header>
+
+    <main>
+        <section id="hero-section">
+            <h2>인간의 재미를 극대화하는 UX를 '아라한'의 상호작용적 디자인 철학에 담아 포트폴리오로 시각화</h2>
+            <h3>Intriguing Experience Creator: 흥미로운 경험 창조자</h3>
+            
+            <div id="djBuddhaContainer" class="buddha-dj-container" role="button" tabindex="0" aria-label="DJ 부처님 인터랙션">
+                <span class="buddha-part"></span>
+                <span class="buddha-part"></span>
+            </div>
+            <p>DJ 부처님은 사용자의 액션에 반응하며 전문성을 증명합니다.</p>
+        </section>
+
+        <section id="cd-menu-section">
+            <h2>Portfolio Navigator (Interactive Menu)</h2>
+            <div id="cdDisk" class="cd-disk" role="slider" aria-valuenow="0" aria-valuemin="-360" aria-valuemax="360" tabindex="0">
+                </div>
+            <p>목차 CD를 드래그하거나 키보드 방향키로 탐색하세요.</p>
+        </section>
+
+        <section id="portfolio-grid-section">
+            <h2>Showcase: AI & Interactive Design</h2>
+            <div id="portfolio-grid">
+                </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Intriguing Experience Creator Portfolio.</p>
+    </footer>
+
+    <script>
+        // V. 기술 스택: 프로젝트 데이터 상수(JSON Array)로 분리
+        const PROJECTS = [
+            { id: 1, title: "아라한- DJ 부처님 상호작용 웹", type: "인터랙티브 UX/UI 디자인", description: "메인 포트폴리오 웹사이트 자체입니다.", thumbnailText: "UX/UI" },
+            { id: 2, title: "\"내 짝꿍이 외계인인 것 같다\" 애니메이션 뮤직비디오", type: "모션 내러티브 & 스토리텔링", description: "스토리텔링 기반 모션 그래픽.", thumbnailText: "Motion" },
+            { id: 3, title: "MCM 입상 AI 컨셉 가방 디자인", type: "제너레이티브 디자인", description: "AI를 활용한 제품 컨셉 디자인.", thumbnailText: "Gen Design" },
+            { id: 4, title: "자체 제작 의상 활용 AI 모델 화보", type: "AI 스타일링 화보", description: "AI 모델링과 스타일링 결합.", thumbnailText: "AI Styling" },
+            // 추가 항목 (III. 산출물 유형 및 목록)
+        ];
+
+        // V. 초기 로딩 경험: 연꽃 그라데이션 및 요소 노출 시퀀스
+        document.addEventListener('DOMContentLoaded', () => {
+            // 초기 로딩: 연꽃 그라데이션 (CSS 애니메이션으로 시뮬레이션)
+            document.body.style.opacity = 0;
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1s ease-in';
+                document.body.style.opacity = 1;
+                
+                // DJ 부처님 이미지 나타남 (0.5초 안에)
+                const buddhaContainer = document.getElementById('djBuddhaContainer');
+                buddhaContainer.style.transition = 'opacity 0.5s ease-out';
+                buddhaContainer.style.opacity = 1;
+
+            }, 100);
+
+            // 포트폴리오 그리드 생성
+            renderPortfolioGrid();
+            // 연꽃 잎 애니메이션 시작
+            createLotusLeaves(50); 
+            // CD 목차 기능 활성화
+            setupCdDiskInteraction();
+        });
+
+        // ----------------------------------------------------
+        // IV. 핵심 인터랙션 1: DJ 부처님 상호작용
+        // ----------------------------------------------------
+        const buddhaContainer = document.getElementById('djBuddhaContainer');
+        const muteButton = document.getElementById('muteButton');
+        let isMuted = true;
+        let isBuddhaActive = false;
+        
+        // 배경음악 제어 함수 (실제 오디오 API 대신 시뮬레이션)
+        const toggleMusic = (play) => {
+            if (play && isMuted) return; // Mute 상태에서는 재생 안 함
+            console.log(play ? "BGM Playing and Amplified" : "BGM Muted/Paused");
+        };
+
+        const setActiveBuddha = (isActive) => {
+            if (isActive) {
+                buddhaContainer.classList.add('active');
+                if (!isMuted) toggleMusic(true);
+            } else {
+                buddhaContainer.classList.remove('active');
+                if (!isMuted) toggleMusic(false);
+            }
+            isBuddhaActive = isActive;
+        }
+
+        buddhaContainer.addEventListener('mouseenter', () => setActiveBuddha(true));
+        buddhaContainer.addEventListener('mouseleave', () => setActiveBuddha(false));
+        
+        // 키보드 접근성 (V. 접근성 C)
+        buddhaContainer.addEventListener('focus', () => setActiveBuddha(true));
+        buddhaContainer.addEventListener('blur', () => setActiveBuddha(false));
+
+
+        // IV. 필수 기능 1: 배경음악 Mute/Unmute 버튼
+        muteButton.addEventListener('click', () => {
+            isMuted = !isMuted;
+            muteButton.textContent = isMuted ? 'Unmute BGM' : 'Mute BGM';
+            if (isBuddhaActive) {
+                toggleMusic(!isMuted);
+            } else if (!isMuted) {
+                // 부처님 비활성 상태에서 Unmute하면 기본 BGM 재생 시뮬레이션
+                console.log("BGM Playing (Default)"); 
+            } else {
+                console.log("BGM Muted");
+            }
+        });
+
+
+        // ----------------------------------------------------
+        // IV. 핵심 인터랙션 3: 연꽃 잎 효과
+        // ----------------------------------------------------
+        function createLotusLeaves(count) {
+            const body = document.body;
+            for (let i = 0; i < count; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'lotus-leaf';
+                leaf.style.left = `${Math.random() * 100}%`;
+                leaf.style.top = `${Math.random() * 100}%`;
+                leaf.style.animationDuration = `${5 + Math.random() * 15}s`;
+                leaf.style.animationDelay = `-${Math.random() * 10}s`;
+                body.appendChild(leaf);
+
+                // 마우스 오버 시 강한 광채 발산 시뮬레이션
+                leaf.addEventListener('mouseover', () => {
+                    leaf.classList.add('shimmer');
+                    setTimeout(() => leaf.classList.remove('shimmer'), 300); // 순간적인 효과
+                });
+            }
+        }
+        
+        
+        // ----------------------------------------------------
+        // IV. 핵심 인터랙션 2: CD 목차 상호작용 및 V. 접근성
+        // ----------------------------------------------------
+        const cdDisk = document.getElementById('cdDisk');
+        let isDragging = false;
+        let startAngle = 0;
+        let currentRotation = 0;
+        let lastClientX = 0;
+        let velocity = 0;
+        let lastTime = 0;
+        const friction = 0.95;
+        const sensitivity = 0.5;
+
+        // 드래그/터치 시작
+        const startDrag = (clientX) => {
+            isDragging = true;
+            lastClientX = clientX;
+            cdDisk.classList.add('rotating');
+            cancelAnimationFrame(autoSpinFrame);
+        };
+
+        // 드래그/터치 이동
+        const moveDrag = (clientX) => {
+            if (!isDragging) return;
+            const deltaX = clientX - lastClientX;
+            const newRotation = currentRotation + deltaX * sensitivity;
+            
+            // CD 회전 속도에 따른 BGM 속도 변화 시뮬레이션 (IV. 핵심 인터랙션 2)
+            velocity = deltaX; // 속도 계산
+            const bgmSpeed = 1 + Math.abs(velocity) * 0.005; 
+            console.log(`CD Rotating, BGM Speed: ${bgmSpeed.toFixed(2)}x`);
+
+            cdDisk.style.transform = `rotate(${newRotation}deg)`;
+            currentRotation = newRotation;
+            lastClientX = clientX;
+        };
+
+        // 드래그/터치 종료 (관성 구현)
+        const endDrag = () => {
+            isDragging = false;
+            // 관성 회전 시작 (IV. 핵심 인터랙션 2)
+            autoSpin(); 
+        };
+
+        let autoSpinFrame;
+        const autoSpin = (timestamp) => {
+            const deltaTime = timestamp - lastTime || 16; 
+            lastTime = timestamp;
+
+            // 속도에 마찰력 적용
+            velocity *= friction;
+
+            if (Math.abs(velocity) < 0.1) {
+                velocity = 0;
+                cdDisk.classList.remove('rotating');
+                return; // 멈춤
+            }
+
+            const rotationChange = velocity * (deltaTime / 16); // 프레임 속도 보정
+            currentRotation += rotationChange;
+            cdDisk.style.transform = `rotate(${currentRotation}deg)`;
+            
+            // BGM 속도 변화 시뮬레이션 (감소)
+            const bgmSpeed = 1 + Math.abs(velocity) * 0.005; 
+            console.log(`CD Coasting, BGM Speed: ${bgmSpeed.toFixed(2)}x`);
+
+            autoSpinFrame = requestAnimationFrame(autoSpin);
+        };
+
+        // 마우스 이벤트 리스너
+        cdDisk.addEventListener('mousedown', (e) => startDrag(e.clientX));
+        document.addEventListener('mousemove', (e) => moveDrag(e.clientX));
+        document.addEventListener('mouseup', endDrag);
+
+        // 터치 이벤트 리스너 (IV. 필수 기능 2: 모바일 터치 스와이프 최적화)
+        cdDisk.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // 스크롤 방지
+            startDrag(e.touches[0].clientX);
+        });
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                moveDrag(e.touches[0].clientX);
+            }
+        });
+        document.addEventListener('touchend', endDrag);
+
+        // V. 접근성: 키보드 방향키 조작 (좌/우 방향키로 회전)
+        const setupCdDiskInteraction = () => {
+            cdDisk.addEventListener('keydown', (e) => {
+                const step = 20; // 회전 스텝
+                let direction = 0; // 0: 정지, -1: 좌, 1: 우
+
+                if (e.key === 'ArrowRight') {
+                    currentRotation += step;
+                    direction = 1;
+                } else if (e.key === 'ArrowLeft') {
+                    currentRotation -= step;
+                    direction = -1;
+                } else {
+                    return;
+                }
+
+                e.preventDefault(); // 기본 스크롤 동작 방지
+
+                // 키보드 조작 시 회전 및 BGM 속도 시뮬레이션
+                cdDisk.style.transform = `rotate(${currentRotation}deg)`;
+                cdDisk.setAttribute('aria-valuenow', currentRotation % 360);
+                
+                // 키보드 조작 시에도 일시적으로 BGM 속도 변화 시뮬레이션
+                if (!isDragging) {
+                     console.log(`CD Rotating by Key, BGM Speed: ${1.2}x`);
+                     clearTimeout(keyBgmTimeout);
+                     keyBgmTimeout = setTimeout(() => console.log("BGM Speed Reset"), 300);
+                }
+            });
+        }
+        let keyBgmTimeout;
+
+        // ----------------------------------------------------
+        // III. 주요 산출물: 그리드 생성
+        // ----------------------------------------------------
+        function renderPortfolioGrid() {
+            const gridContainer = document.getElementById('portfolio-grid');
+            gridContainer.innerHTML = PROJECTS.map(project => `
+                <div class="project-card" tabindex="0" data-id="${project.id}">
+                    <div class="card-thumbnail">
+                        <h3>${project.thumbnailText}</h3>
+                    </div>
+                    <div class="card-info">
+                        <h4>${project.title}</h4>
+                        <p style="font-size:0.9em; opacity:0.7;">${project.type}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // 카드 클릭 시 상세 페이지 모달 시뮬레이션
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    alert(`[상세 페이지] ${PROJECTS.find(p => p.id == card.dataset.id).title}\n\n상세 모달은 '최종 산출물', 'AI Workflow', 'Fun Rationale' 등으로 구성됩니다. (III. 프로젝트 상세 페이지 구성)`);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
